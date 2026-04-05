@@ -1,36 +1,160 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Management System
 
-## Getting Started
+A responsive task management web application built using Next.js (App Router) and TypeScript.
+This application connects with a backend API to handle authentication and task operations.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+### Authentication
+
+* User login and registration
+* JWT-based authentication
+* Access token stored in localStorage
+* Automatic token refresh using refresh token
+* Protected routes
+
+---
+
+### Task Dashboard
+
+* Display tasks list
+* Create new tasks
+* Update existing tasks
+* Delete tasks
+* Toggle task completion
+* Search tasks by title
+* Filter tasks (All / Active / Completed)
+
+---
+
+### UX & Performance
+
+* Responsive design (mobile + desktop)
+* Toast notifications for actions
+* Optimistic UI updates using React Query
+* API error handling
+
+---
+
+## Tech Stack
+
+* Next.js (App Router)
+* TypeScript
+* Axios
+* React Query
+* Tailwind CSS
+* react-hot-toast
+
+---
+
+## Project Structure
+
+```
+src/
+ ├── app/
+ ├── components/
+ ├── services/
+ ├── lib/
+ ├── hooks/
+ ├── types/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup Instructions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Clone Repository
 
-## Learn More
+```
+git clone <your-frontend-repo-url>
+cd task-manager-web
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Install Dependencies
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+npm install
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Environment Variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Create a `.env.local` file:
+
+```
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+---
+
+### 4. Run Application
+
+Development:
+
+```
+npm run dev
+```
+
+Open in browser:
+
+```
+http://localhost:3000
+```
+
+---
+
+## API Integration
+
+This frontend connects to the backend API.
+
+Make sure backend is running on:
+
+```
+http://localhost:5000
+```
+
+---
+
+## Authentication Flow
+
+* Login → Receive access + refresh token
+* Access token used in API calls
+* On 401 → automatically refresh token
+* If refresh fails → user is logged out
+
+---
+
+## Key Concepts Implemented
+
+* Axios interceptors for token handling
+* Token-based authentication flow
+* React Query for server state management
+* Clean and scalable folder structure
+* Reusable API service layer
+
+---
+
+## Future Improvements
+
+* Drag and drop task ordering
+* Dark mode
+* Role-based access
+* Pagination UI improvements
+* Deployment
+
+---
+
+## Author
+
+Himanshu Tyagi
+
+---
+
+## Notes
+
+This project demonstrates frontend integration with a backend including authentication, API handling, and state management.
